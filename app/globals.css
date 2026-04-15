@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   AGRILT Systems — Global Styles
+   Brilt Industries · Neo-minimalist luxury design system
+   ============================================================ */
+
+:root {
+  /* Background */
+  --color-bg-primary: #080908;
+  --color-bg-surface: #0f1110;
+  --color-bg-elevated: #161a17;
+
+  /* Border */
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-default: rgba(255, 255, 255, 0.10);
+  --color-border-emphasis: rgba(255, 255, 255, 0.18);
+
+  /* Text */
+  --color-text-primary: #f1f5f0;
+  --color-text-secondary: #8a9488;
+  --color-text-tertiary: #4a5249;
+
+  /* Accent */
+  --color-accent-green: #4ade80;
+  --color-accent-green-dim: #166534;
+  --color-accent-amber: #fbbf24;
+  --color-accent-red: #f87171;
+
+  /* Gradient */
+  --gradient-brand: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+}
+
+/* Base resets */
+@layer base {
+  * {
+    border-color: var(--color-border-subtle);
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-agrilt-bg-primary text-agrilt-text-primary;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    line-height: 1.6;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(74, 222, 128, 0.2);
+    color: #f1f5f0;
+  }
+
+  /* Focus ring — accessibility */
+  :focus-visible {
+    outline: 2px solid #4ade80;
+    outline-offset: 2px;
+  }
+}
+
+/* Component utilities */
+@layer components {
+  .card-surface {
+    @apply bg-agrilt-bg-surface border border-agrilt-border-default;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .card-surface:hover {
+    border-color: var(--color-border-emphasis);
+    background-color: #131714;
+  }
+
+  .label-text {
+    @apply text-label uppercase tracking-label text-agrilt-text-secondary;
+  }
+
+  .price-text {
+    @apply font-mono text-lg text-agrilt-text-primary;
+  }
+
+  .filter-pill {
+    @apply px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150;
+    @apply border border-agrilt-border-default text-agrilt-text-secondary;
+  }
+
+  .filter-pill-active {
+    @apply bg-agrilt-accent-green text-black border-transparent;
+  }
+
+  .backdrop-blur-surface {
+    backdrop-filter: blur(12px);
+    background: rgba(8, 9, 8, 0.85);
+  }
+}
+
+/* Shimmer animation for skeletons */
+@layer utilities {
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 50%,
+      transparent 100%
+    );
+  }
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
